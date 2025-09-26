@@ -1,16 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ListeCommandesComponent } from './liste-commandes.component';
 import { CommandeService } from '../../services/commande.service';
-import { TotalPipe } from '../../pipes/total.pipe';
-import { By } from '@angular/platform-browser';
 
 describe('ListeCommandesComponent', () => {
   let component: ListeCommandesComponent;
   let fixture: ComponentFixture<ListeCommandesComponent>;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      declarations: [ListeCommandesComponent, TotalPipe],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ListeCommandesComponent],  // ✅ standalone → dans imports
       providers: [CommandeService]
     }).compileComponents();
 
@@ -20,7 +18,7 @@ describe('ListeCommandesComponent', () => {
   });
 
   it('devrait afficher la liste des commandes initiales', () => {
-    const items = fixture.debugElement.queryAll(By.css('li'));
-    expect(items.length).toBeGreaterThan(0);
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelectorAll('li').length).toBeGreaterThan(0);
   });
 });

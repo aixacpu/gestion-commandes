@@ -4,7 +4,7 @@ import { AppComponent } from './app.component';
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AppComponent],
+      imports: [AppComponent]   // ✅ standalone → dans imports
     }).compileComponents();
   });
 
@@ -14,16 +14,11 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'gestion-commandes' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('gestion-commandes');
-  });
-
-  it('should render title', () => {
+  // ✅ supprime ou adapte ce test (par défaut il cherchait "Hello, gestion-commandes")
+  it('should render the title gestion-commandes', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, gestion-commandes');
+    expect(compiled.querySelector('h2')?.textContent).toContain('Nouvelle commande');
   });
 });

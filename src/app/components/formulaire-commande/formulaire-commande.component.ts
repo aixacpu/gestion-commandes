@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';   // ✅ pour ngModel
+import { FormsModule } from '@angular/forms';   // pour ngModel
 import { CommandeService } from '../../services/commande.service';
 
 @Component({
@@ -7,7 +7,7 @@ import { CommandeService } from '../../services/commande.service';
   templateUrl: './formulaire-commande.component.html',
   styleUrls: ['./formulaire-commande.component.css'],
   standalone: true,
-  imports: [FormsModule]   // ✅ ajoute FormsModule
+  imports: [FormsModule]   //  ajoute FormsModule
 })
 export class FormulaireCommandeComponent {
   nomClient = '';
