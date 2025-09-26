@@ -1,0 +1,16 @@
+h2 {
+  color: darkblue;
+  margin-bottom: 10px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #f0f0f0;
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 4px;
+}

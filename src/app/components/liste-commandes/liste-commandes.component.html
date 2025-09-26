@@ -1,0 +1,7 @@
+<h2>Liste des commandes</h2>
+<ul>
+  <li *ngFor="let c of commandes">
+    {{ c.nomClient }} – {{ c.produit }} – {{ c.quantite }} x {{ c.prix }} € =
+    {{ c.quantite | total:c.prix }}
+  </li>
+</ul>

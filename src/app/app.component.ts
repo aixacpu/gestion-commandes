@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { FormulaireCommandeComponent } from './components/formulaire-commande/formulaire-commande.component';
+import { ListeCommandesComponent } from './components/liste-commandes/liste-commandes.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css'],
+  standalone: true,
+  imports: [FormulaireCommandeComponent, ListeCommandesComponent]  // ✅ plus RouterOutlet
 })
 export class AppComponent {
   title = 'gestion-commandes';

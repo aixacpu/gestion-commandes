@@ -1,0 +1,8 @@
+<h2>Nouvelle commande</h2>
+<form (ngSubmit)="ajouter()">
+  <input type="text" placeholder="Nom client" [(ngModel)]="nomClient" name="nomClient" required>
+  <input type="text" placeholder="Produit" [(ngModel)]="produit" name="produit" required>
+  <input type="number" placeholder="Quantité" [(ngModel)]="quantite" name="quantite" required>
+  <input type="number" placeholder="Prix" [(ngModel)]="prix" name="prix" required>
+  <button type="submit">Soumettre</button>
+</form>
